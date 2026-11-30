@@ -27,6 +27,7 @@ export class NotificationRepository {
         })
     }
 
+    // must make a routes
     async markAsRead(notificationId: string) {
         return await prisma.notification.update({
             where: { id: notificationId },

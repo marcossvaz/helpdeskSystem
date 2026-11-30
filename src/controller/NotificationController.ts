@@ -21,7 +21,7 @@ export class NotificationController {
         }
     }
 
-    // make is routes
+    //must be test in postaman
     markAsRead = async (req: Request, res: Response, next: NextFunction) => {
         try {
             const {notificationId, userId} = await markAsReadSchema.parse(req.params);
@@ -29,7 +29,7 @@ export class NotificationController {
             return res.status(200).json(result);
         } catch (err) {
             if(err instanceof AppError) {
-                return next(new AppError("Algo de errado com entradad e dados", 404));
+                return next(new AppError("Algo de errado com entrada e dados", 404));
             }
 
             return next(err);

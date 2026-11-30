@@ -160,7 +160,18 @@ const options: swaggerJsdoc.Options = {
                         slaResolveDueAt: { type: 'string', format: 'date-time', example: '2026-04-01T12:00:00.000Z' },
                         createdAt: { type: 'string', format: 'date-time', example: '2026-03-31T12:00:00.000Z' }
                     }
-                },
+                }, NotificationResponse: {
+                    type: 'object',
+                    properties: {
+                        id: { type: 'string', example: 'notif_uuid_123456' },
+                        userId: { type: 'string', example: 'user_uuid_789012' },
+                        title: { type: 'string', example: 'Novo ticket atribuído' },
+                        message: { type: 'string', example: 'O ticket TICK-2026-0001 foi atribuído a você.' },
+                        isRead: { type: 'boolean', example: true },
+                        createdAt: { type: 'string', format: 'date-time', example: '2026-11-26T10:28:00.000Z' }
+                    }
+                }
+                ,
                 ErrorResponse: {
                     type: 'object',
                     properties: {

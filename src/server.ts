@@ -7,13 +7,14 @@ import { logger } from './config/logger.js';
 
 import { userServiceFactory } from './container/UserServiceFactory.js';
 import { ticketServiceFactory } from './container/TicketServiceFactory.js';
+import { messageServiceContainer } from './container/messageServiceContainer.js';
 
 async function startServer() {
     const httpServer = http.createServer(app);
     
     //Socket IO initialize
     const io = initSocketIO(httpServer);
-    setupSocketHandlers(io, userServiceFactory, ticketServiceFactory);
+    setupSocketHandlers(io, userServiceFactory, ticketServiceFactory, messageServiceContainer);
 
     httpServer.listen(env.PORT, () => {
         logger.info(`Server is running on port ${env.PORT}`);

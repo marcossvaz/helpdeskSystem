@@ -41,11 +41,11 @@ export class MessageService {
         }
 
         if (senderRole === 'CUSTOMER' && ticket.customerId !== authorId) {
-            throw new AppError("Acesso negado")
+            throw new AppError("Acesso negado", 401);
         }
 
         if (senderRole === 'AGENT' && ticket.AssisgnedAgentId !== authorId) {
-            throw new AppError('Acesso negado')
+            throw new AppError('Acesso negado', 401);
         }
 
         const messageType = senderRole === 'CUSTOMER' ? 'CUSTOMER_MESSAGE' : 'AGENT_MESSAGE';
@@ -81,10 +81,10 @@ export class MessageService {
             const io = getIo();
             io.to(`ticket:${ticketId}`).emit('new_message', { ticketId, message });
             if (notifyUserId && notification) {
-                io.to(`user:${notifyUserId}`).emit(`Notification_received`, notification);
+                io.to(`user:${notifyUserId}`).emit(`notification_received`, notification);
             }
         } catch (error) {
-            logger.error({error, ticketId}, 'Falha ao mandar evento de socket')
+            logger.error({ error, ticketId }, 'Falha ao mandar evento de socket')
         }
 
         return message;
