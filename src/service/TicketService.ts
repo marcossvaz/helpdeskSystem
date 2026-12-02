@@ -1,4 +1,4 @@
-import type { TicketPriority } from "../generated/prisma/enums.js";
+import type { NotificationType, TicketPriority } from "../generated/prisma/enums.js";
 
 import type { TicketRepository } from "../repository/TicketRepository.js";
 import type { ICreateTicketSchema, IPaginationSchema, ITickerSchema, IUpdateTicketStatusSchema } from "../controller/schemas/TicketSchema.js";
@@ -9,7 +9,6 @@ import { generateTickerNumber } from "../utils/ticketNumber.js";
 import type { TicketCategoryRepository } from "../repository/TicketCategoryRepository.js";
 import { getIo } from "../config/socket.js";
 import type { NotificationRepository } from "../repository/NotificationRepository.js";
-import type { notificationType } from "../model/Notification.js";
 import { logger } from "../config/logger.js";
 
 export class TicketService {
@@ -25,7 +24,7 @@ export class TicketService {
         const category = await this._ticketCategoryRepository.findById(data.categoryId);
         if (!category) throw new AppError("categoria não encontrada", 404);
 
-        const ticketNumber = await generateTickerNumber();
+        const ticketNumber = generateTickerNumber();
         const { slaResponseDueAt, slaResolveDueAt } = calculatesSLADates(data.priority as TicketPriority);
 
         const ticket = await this._ticketRepository.create({
@@ -55,21 +54,21 @@ export class TicketService {
                     priority: data.priority
                 })
             } catch (error) {
-                logger.warn({error}, "Falha ao emitir evento de socket")
+                logger.warn({ error }, "Falha ao emitir evento de socket")
             }
         }
 
         return ticket;
     }
 
-    async getAllTicket({page, limit}: IPaginationSchema) {
+    async getAllTicket({ page, limit }: IPaginationSchema) {
         const skip = (page - 1) * limit;
-        const {data, total} = await this._ticketRepository.getAllTicket(skip, limit);
+        const { data, total } = await this._ticketRepository.getAllTicket(skip, limit);
 
 
         return {
             data,
-            meta: {page, limit, total, totalPage: Math.ceil(total / limit)}
+            meta: { page, limit, total, totalPage: Math.ceil(total / limit) }
         }
 
     }
@@ -106,7 +105,7 @@ export class TicketService {
             userId: ticket.customerId,
             title: "Ticket status updated",
             message: `Ticker ${ticket.ticketnumber} status changed ${data.status}`,
-            type: data.typeNotification as notificationType,
+            type: data.typeNotification as NotificationType,
             metadata: { ticket, status: data.status }
         })
 
@@ -121,7 +120,7 @@ export class TicketService {
                 message: `ticket ${ticket.ticketnumber} status chenged ${data.status}`
             })
         } catch (error) {
-            logger.warn({error}, "Falha ao emitir evento de socket");
+            logger.warn({ error }, "Falha ao emitir evento de socket");
         }
 
         return updated;

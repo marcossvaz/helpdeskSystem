@@ -1,5 +1,6 @@
 // realtime/agent.handlers.ts
 import { z } from "zod";
+
 import { logger } from "../config/logger.js";
 import type { UserService } from "../service/UserService.js";
 import type { AppSocket } from "../types/socket.js";
@@ -10,7 +11,10 @@ type Ack = (result: { ok: boolean; error?: string }) => void;
 const AGENT_STATUSES = ["AVAILABLE", "BUSY", "OFFLINE"] as const;
 const statusSchema = z.object({ status: z.enum(AGENT_STATUSES) });
 
-export function registerNotificationHandlers(socket: AppSocket, userService: UserService) {
+export function registerNotificationHandlers(
+    socket: AppSocket, 
+    userService: UserService
+) {
     socket.on("update_agent_status", async (data: unknown, ack?: Ack) => {
         try {
             const { id: userId, role } = socket.data.user;

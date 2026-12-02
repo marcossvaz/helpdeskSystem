@@ -5,8 +5,6 @@ import type { UserService } from "../service/UserService.js";
 import type { AppSocket} from "../types/socket.js";
 
 
-
-
 export const socketAuthMiddleware = (userService: UserService) => async (socket: AppSocket, next: (err?: Error) => void) => {
     try {
 

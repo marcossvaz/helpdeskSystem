@@ -9,12 +9,17 @@ import { userServiceFactory } from './container/UserServiceFactory.js';
 import { ticketServiceFactory } from './container/TicketServiceFactory.js';
 import { messageServiceContainer } from './container/messageServiceContainer.js';
 
+import { startSLACron } from './jobs/sla.cron.js';
+
 async function startServer() {
     const httpServer = http.createServer(app);
     
     //Socket IO initialize
     const io = initSocketIO(httpServer);
     setupSocketHandlers(io, userServiceFactory, ticketServiceFactory, messageServiceContainer);
+
+    // starta SLA cron
+    startSLACron()
 
     httpServer.listen(env.PORT, () => {
         logger.info(`Server is running on port ${env.PORT}`);

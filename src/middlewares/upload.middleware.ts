@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto';
 
 
 const UPLOAD_DIR = path.join(process.cwd(), 'uploads', 'attachments');
-mkdirSync(UPLOAD_DIR, {recursive: true});
+mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const ALLOWED_MIME_TYPES: Record<string, string> = {
     'image/jpeg': '.jpg',
@@ -27,8 +27,8 @@ const storage = multer.diskStorage({
 
 
 const fileFilter: multer.Options['fileFilter'] = (_req, file, cb) => {
-    if(file.mimetype in ALLOWED_MIME_TYPES) return cb(null, true);
-    cb(new AppError('Tipo de arquivi nõa aceito. Aceitos: jpg, png, pdf, pdf, txt', 400));
+    if (file.mimetype in ALLOWED_MIME_TYPES) return cb(null, true);
+    cb(new AppError('Tipo de arquivi nõa aceito. Aceitos: jpg, png, pdf, pdf, txt', 400) as any);
 }
 
 
