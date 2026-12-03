@@ -1,6 +1,7 @@
-import type { IUserCreateSchema } from "../controller/schemas/UserSchema.js";
-import type { AgentStatus } from "../model/User.js";
+import type { IUserCreateSchema } from "../schemas/UserSchema.js";
+import type { Role } from "../generated/prisma/enums.js";
 import type { UserRepository } from "../repository/UserRepository.js";
+import type { AgentStatus } from "../schemas/agentSchemas.js";
 import { AppError } from "../utils/AppError.js";
 import { generateHash } from "../utils/hash.js";
 
@@ -34,7 +35,11 @@ export class UserService {
         return await this._userRepository.findById(id);
     }
 
-    async updateAgentStatus(userId: string, status: AgentStatus) {
+    async updateAgentStatus(userId: string, role: Role, status: AgentStatus) {
+        if(!['AGENT', 'TEAM_LEAD'].includes(role)) {
+            throw new AppError("Acesso negado", 403);
+        }
+
         return await this._userRepository.updateAgentStatus(userId, status);
     }
 }

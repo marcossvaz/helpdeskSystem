@@ -7,7 +7,7 @@ import type { AppSocket } from "../types/socket.js";
 
 type Ack = (result: { ok: boolean; error?: string }) => void;
 
-// types ------------------
+// types ------------------deixas nos suas respectivas pastas
 const AGENT_STATUSES = ["AVAILABLE", "BUSY", "OFFLINE"] as const;
 const statusSchema = z.object({ status: z.enum(AGENT_STATUSES) });
 
@@ -18,19 +18,19 @@ export function registerNotificationHandlers(
     socket.on("update_agent_status", async (data: unknown, ack?: Ack) => {
         try {
             const { id: userId, role } = socket.data.user;
+            const parsed = statusSchema.safeParse(data);
 
             if (!["AGENT", "TEAM_LEAD"].includes(role)) {
                 return ack?.({ ok: false, error: "Sem permissão" });
             }
-
-            const parsed = statusSchema.safeParse(data);
+            
             if (!parsed.success) {
                 return ack?.({ ok: false, error: "Status inválido" });
             }
 
             const { status } = parsed.data;
 
-            await userService.updateAgentStatus(userId, status);
+            await userService.updateAgentStatus(userId ,role, status);
 
             // mantém o socket em sincronia com o banco
             socket.data.user.agentStatus = status;

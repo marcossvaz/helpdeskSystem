@@ -1,4 +1,4 @@
-import { DeliveryStatus, type MessageType } from "../generated/prisma/enums.js";
+import { type MessageType } from "../generated/prisma/enums.js";
 import { prisma } from "../lib/prisma.js";
 import type { Message } from "../model/Message.js";
 
@@ -15,8 +15,8 @@ export class TicketMessageRepository {
     // testar o endPoint
     async create(ticketId: string, data: Message) {
         return await prisma.ticketMessage.create({
-            data :{
-                ticketId : ticketId,
+            data: {
+                ticketId: ticketId,
                 content: data.content,
                 authorId: data.authorId,
                 type: data.type
@@ -26,15 +26,15 @@ export class TicketMessageRepository {
 
     async findByTicketId(ticketId: string) {
         return await prisma.ticketMessage.findFirst({
-            where: {id: ticketId},
-            include: {ticket: true}
+            where: { id: ticketId },
+            include: { ticket: true }
         })
     }
-    
+
     async status(ticketId: string) {
         return await prisma.ticketMessage.update({
-            where: {id: ticketId},
-            data: { deliveryStatus: 'SEEN'}
+            where: { id: ticketId },
+            data: { deliveryStatus: 'SEEN' }
         })
     }
 }

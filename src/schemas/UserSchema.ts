@@ -1,5 +1,5 @@
 import z, { email } from "zod";
-import { ROLE } from "../../model/User.js";
+import { ROLE } from "../model/User.js";
 
 export const userCreateSchema = z.object({
     name: z.string().min(2, "Digite seu nome"),
