@@ -11,7 +11,7 @@ type Ack = (result: { ok: boolean; error?: string }) => void;
 const AGENT_STATUSES = ["AVAILABLE", "BUSY", "OFFLINE"] as const;
 const statusSchema = z.object({ status: z.enum(AGENT_STATUSES) });
 
-export function registerNotificationHandlers(
+export function registerAgentHandlers(
     socket: AppSocket, 
     userService: UserService
 ) {
@@ -20,14 +20,10 @@ export function registerNotificationHandlers(
             const { id: userId, role } = socket.data.user;
             const parsed = statusSchema.safeParse(data);
 
-            if (!["AGENT", "TEAM_LEAD"].includes(role)) {
-                return ack?.({ ok: false, error: "Sem permissão" });
+            if(!parsed.success) {
+                return ack?.({ok: false, error: "Status inválido"});
             }
-            
-            if (!parsed.success) {
-                return ack?.({ ok: false, error: "Status inválido" });
-            }
-
+    
             const { status } = parsed.data;
 
             await userService.updateAgentStatus(userId ,role, status);

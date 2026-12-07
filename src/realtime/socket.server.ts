@@ -7,7 +7,7 @@ import { registerTicketHandlers } from "./socket.socket.js";
 import { setUserOffline, setUserOnline } from "./onlineUser.js";
 import { registerMessageHandlers } from "./message.socket.js";
 import type { MessageService } from "../service/MessageService.js";
-import { registerNotificationHandlers } from "./notification.socket.js";
+import { registerAgentHandlers } from "./notification.socket.js";
 
 
 export async function setupSocketHandlers(
@@ -39,7 +39,7 @@ export async function setupSocketHandlers(
         // funções de registro
         registerTicketHandlers(socket, ticketService);
         registerMessageHandlers(socket, messageService);
-        registerNotificationHandlers(socket, userService);
+        registerAgentHandlers(socket, userService);
 
         socket.on("disconnect", async (reason) => {
             logger.info({ userId, socketId: socket.id, reason }, "Socket disconnected");
