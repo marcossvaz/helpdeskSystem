@@ -33,7 +33,7 @@ export function registerAgentHandlers(
 
             socket.to("staff").emit("agent_status_changed", { userId, agentStatus: status });
 
-            logger.info({agentId: socket.data.user.id, status: data })
+            logger.info({agentId: socket.data.user.id, status: parsed.data.status })
             ack?.({ ok: true });
         } catch (err) {
             logger.error({ err }, "Erro ao atuzalir o status do agente");
