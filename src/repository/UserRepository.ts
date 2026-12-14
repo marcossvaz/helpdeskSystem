@@ -2,16 +2,16 @@ import type { AgentStatus } from "../generated/prisma/enums.js";
 import { prisma } from "../lib/prisma.js";
 import type { User } from "../model/User.js";
 
-export class UserRepository{
+export class UserRepository {
     async create(data: User) {
         return await prisma.user.create({
-            data : {
+            data: {
                 name: data.name,
                 email: data.email,
                 password: data.password,
                 role: data.role,
             },
-            include: {assignedTickets: true, }
+            include: { assignedTickets: true, }
         })
     }
 
@@ -23,17 +23,24 @@ export class UserRepository{
         })
     }
 
-    async findById (id: string) {
+    async findById(id: string) {
         return await prisma.user.findUnique({
             where: {
                 id
-            }, include: {assignedTickets: true}
+            }, include: { assignedTickets: true }
         })
     }
 
-    async updateAgentStatus(userId:string, status: AgentStatus) {
+    async findManyUserWithRoleTeamLeadAndAdmin() {
+        return await prisma.user.findMany({
+            where: { role: { in: ['TEAM_LEAD', 'ADMIN'] } },
+            select: { id: true }
+        })
+    }
+
+    async updateAgentStatus(userId: string, status: AgentStatus) {
         return await prisma.user.update({
-            where: {id: userId},
+            where: { id: userId },
             data: {
                 agentStatus: status
             }

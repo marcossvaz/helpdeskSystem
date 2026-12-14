@@ -1,5 +1,5 @@
 import z from "zod"
-import { notificationType } from "../../model/Notification.js";
+import { notificationType } from "../model/Notification.js";
 
 
 export const notificationSchema = z.object({

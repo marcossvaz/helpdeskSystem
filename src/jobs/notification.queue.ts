@@ -6,7 +6,7 @@ export interface notificationJobData {
     title: string;
     message: string;
     type: string;
-    metadata?: Record<string, any>;
+    metadata: Record<string, any>;
 }
 
 export const notificationQueue = new Queue('notifications', {

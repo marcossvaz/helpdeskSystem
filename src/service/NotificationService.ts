@@ -1,4 +1,4 @@
-import type { INotificationSchema } from "../controller/schemas/NotifactionSchema.js";
+import type { INotificationSchema } from "../schemas/NotifactionSchema.js";
 import type { NotificationRepository } from "../repository/NotificationRepository.js";
 import { AppError } from "../utils/AppError.js";
 

@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import { markAsReadSchema, userIdNotificationSchema } from "./schemas/NotifactionSchema.js";
+import { markAsReadSchema, userIdNotificationSchema } from "./../schemas/NotifactionSchema.js";
 import { notificationServiceContainer } from "../container/NotificationServiceFactory.js";
 import { AppError } from "../utils/AppError.js";
 import { resolve } from "node:dns";
@@ -26,6 +26,7 @@ export class NotificationController {
         try {
             const {notificationId, userId} = await markAsReadSchema.parse(req.params);
             const result = await notificationServiceContainer.markAsRead(userId, notificationId);
+            
             return res.status(200).json(result);
         } catch (err) {
             if(err instanceof AppError) {

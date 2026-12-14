@@ -31,6 +31,18 @@ export class TicketRepository {
         })
     }
 
+    async getAllSLaWorker() {
+        return await prisma.ticket.findMany({
+            where: {
+                isEscaleted: false,
+                resolvedAt: null,
+                status: { notIn: ['CLOSED', 'RESOLVED'] }
+            },
+            include: {customer: {select: {name: true}}}
+        })
+    }
+
+
     async getAllTicket(skip: number, limit: number) {
         const [data, total] = await prisma.$transaction([
             prisma.ticket.findMany({ skip, take: limit, orderBy: { createdAt: 'desc' } }),
@@ -50,10 +62,17 @@ export class TicketRepository {
         })
     }
 
-    async updateResponse(ticketId:string) {
+    async updateStatusIscaled(ticketId: string) {
         return await prisma.ticket.update({
-            where: {id: ticketId},
-            data: {firstResponseAt: new Date()}
+            where: {id: ticketId },
+            data: {isEscaleted: true}
+        })
+    }
+
+    async updateResponse(ticketId: string) {
+        return await prisma.ticket.update({
+            where: { id: ticketId },
+            data: { firstResponseAt: new Date() }
         })
     }
 
