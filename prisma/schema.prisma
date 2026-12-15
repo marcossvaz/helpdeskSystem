@@ -46,6 +46,7 @@ enum TicketStatus {
   RESOLVED
   REOPENED
   CLOSED
+  ESCALATED
 }
 
 enum MessageType {

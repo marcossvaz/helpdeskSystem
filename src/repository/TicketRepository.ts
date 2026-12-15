@@ -1,3 +1,4 @@
+import type { Prisma } from "../generated/prisma/client.js";
 import type { TicketPriority } from "../generated/prisma/enums.js";
 import type { TicketUpdateInput } from "../generated/prisma/models.js";
 import { prisma } from "../lib/prisma.js";
@@ -82,5 +83,12 @@ export class TicketRepository {
                 ticketnumber
             }
         })
+    }
+
+    async count(where?: Prisma.TicketWhereInput) {
+        return await prisma.ticket.count({
+            where
+        })
+        
     }
 }
