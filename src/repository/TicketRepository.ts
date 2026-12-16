@@ -24,6 +24,12 @@ export class TicketRepository {
         })
     }
 
+    async getAll(where: Prisma.TicketWhereInput) {
+        return await prisma.ticket.findMany({
+            where
+        })
+    }
+
     async findById(id: string) {
         return await prisma.ticket.findUnique({
             where: {
@@ -56,7 +62,7 @@ export class TicketRepository {
         }
     }
 
-    async updateStatus(ticketnumber: string, data: TicketUpdateInput, userId: string) {
+    async updateStatus(ticketnumber: string, data: TicketUpdateInput, _userId: string) {
         return await prisma.ticket.update({
             where: { ticketnumber },
             data

@@ -1,5 +1,3 @@
 export class DashBoardRepository {
-    async getAdminDashboard() {
-        
-    }
+    // não precisa implementar até então
 }
