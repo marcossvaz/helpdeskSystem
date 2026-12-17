@@ -1,6 +1,6 @@
 import z from "zod";
-import { ROLE } from "../../model/User.js";
-import { MessageType } from "../../model/Message.js";
+import { ROLE } from "../model/User.js";
+import { MessageType } from "../model/Message.js";
 
 export const ticketSchema = z.object({
 

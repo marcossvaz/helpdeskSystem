@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
-import { getRoleMessageSchema, getTicketmessageSchema, getUserMessageSchema, messageSchema } from './schemas/MessageSchema.js';
+import { getRoleMessageSchema, getTicketmessageSchema, getUserMessageSchema, messageSchema } from '../schemas/MessageSchema.js';
 import { messageServiceContainer } from '../container/messageServiceContainer.js';
 import { AppError } from '../utils/AppError.js';
 import { ZodError } from 'zod';

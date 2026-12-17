@@ -15,6 +15,7 @@ export const ROLE  = [
 ] as const
 
 export type Role = (typeof ROLE[number])
+
 // -----------------------------------
 export interface User {
     name: string;

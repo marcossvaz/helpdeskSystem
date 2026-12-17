@@ -6,6 +6,7 @@ import { auditLogRoutes } from './AuditLog-routes.js';
 import { authRoutes } from './auth-routes.js';
 import { routesMessages } from './message-routes.js';
 import { notificationRoutes } from './notification-routes.js';
+import { dashboardRoutes } from './dashBoard-routes.js';
 
 const routes = Router();
 
@@ -19,5 +20,6 @@ routesAll.use(auditLogRoutes);
 routesAll.use(authRoutes);
 routesAll.use(routesMessages);
 routesAll.use(notificationRoutes)
+routesAll.use(dashboardRoutes)
 
 export default routesAll;

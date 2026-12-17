@@ -43,25 +43,29 @@ export class DashBoardService {
             firstResponseAt: { not: null }
         });
 
-        let totalMinutes = 0;
+        let totalResolveinMinutes = 0;
+        let totalResponseInMinutes = 0;
+        let countResponse = 0;
+        let countResolve = 0;
 
         for (const ticket of ticketWithResponse) {
             if (ticket.firstResponseAt && ticket.AssisgnedAgentId) {
                 const diferenteInMs = ticket.firstResponseAt?.getTime() - ticket.createdAt.getTime()
 
-                totalMinutes += diferenteInMs / 1000 / 60;
+                totalResponseInMinutes += diferenteInMs / 1000 / 60;
+                countResponse++;
+            }
+
+            if(ticket.resolvedAt) {
+                const diferenceInMs = ticket.resolvedAt.getTime() - ticket.createdAt.getTime();
+                totalResolveinMinutes += diferenceInMs / 1000 / 60;
+                countResolve++;
             }
         }
 
-        const avgFirstResponseInMinutes = ticketWithResponse.length > 0 
-            ? Math.round(totalMinutes / ticketWithResponse.length)
-            : 0;
-        
+        //*dashBoard de tempo para o frontEnd
+        const avgFirstResponseInMinutes = countResponse > 0 ? Math.round(totalResponseInMinutes / countResponse) : 0;
 
-        const ticketResovled = await this.ticketRepositoryContainer.getAll({
-            status: { equals: 'RESOLVED'}
-        })
-
-        
+        const avgFirstResolveInMinutes = countResolve > 0 ? Math.round(totalResolveinMinutes / countResolve) : 0;
     }
 }

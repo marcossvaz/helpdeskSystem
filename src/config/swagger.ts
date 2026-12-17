@@ -75,7 +75,46 @@ const options: swaggerJsdoc.Options = {
                         email: { type: 'string', example: 'joao@email.com' },
                         createdAt: { type: 'string', format: 'date-time', example: '2026-03-31T12:00:00.000Z' }
                     }
-                }, TicketCreateInput: {
+                },
+                AdminDashboardResponse: {
+                    type: 'object',
+                    properties: {
+                        tickets: {
+                            type: 'object',
+                            properties: {
+                                total: { type: 'number', example: 120 },
+                                open: { type: 'number', example: 25 },
+                                assigned: { type: 'number', example: 15 },
+                                inProgress: { type: 'number', example: 30 },
+                                resolved: { type: 'number', example: 35 },
+                                closed: { type: 'number', example: 10 },
+                                urgent: { type: 'number', example: 8 },
+                                escalated: { type: 'number', example: 5 }
+                            }
+                        },
+                        onlineAgents: {
+                            type: 'number',
+                            description: 'Quantidade de agentes online obtida via Redis (chaves online:*)',
+                            example: 6
+                        },
+                        averages: {
+                            type: 'object',
+                            properties: {
+                                avgFirstResponseInMinutes: {
+                                    type: 'number',
+                                    description: 'Tempo médio da primeira resposta em minutos',
+                                    example: 14
+                                },
+                                avgFirstResolveInMinutes: {
+                                    type: 'number',
+                                    description: 'Tempo médio de resolução em minutos',
+                                    example: 95
+                                }
+                            }
+                        }
+                    }
+                }
+                , TicketCreateInput: {
                     type: 'object',
                     required: ['title', 'description', 'customerId', 'categoryId'],
                     properties: {
